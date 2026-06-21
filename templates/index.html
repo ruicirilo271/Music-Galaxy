@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>iTunes Albums + YouTube Player Super Deus</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+  <div class="aurora aurora-one"></div>
+  <div class="aurora aurora-two"></div>
+
+  <main class="app-shell">
+    <section class="hero glass">
+      <div>
+        <p class="eyebrow">iTunes albums · YouTube player · playlists</p>
+        <h1>Music Galaxy <span>Super Deus</span></h1>
+        <p class="hero-text">
+          Pesquisa um artista, abre os álbuns do iTunes, escolhe uma música e a app encontra no YouTube para tocar no player fixo no rodapé.
+        </p>
+      </div>
+
+      <form id="artistForm" class="search-panel">
+        <label for="artistInput">Nome do artista</label>
+        <div class="search-row">
+          <input id="artistInput" type="search" placeholder="Ex: Adele, Rihanna, Linkin Park..." autocomplete="off" />
+          <button type="submit">Pesquisar</button>
+        </div>
+        <small id="healthText">A verificar API...</small>
+      </form>
+    </section>
+
+    <section id="messageBox" class="message-box hidden"></section>
+
+    <section class="layout">
+      <aside class="sidebar glass">
+        <div class="section-title-row">
+          <div>
+            <p class="eyebrow">As tuas listas</p>
+            <h2>Playlists</h2>
+          </div>
+          <button id="newPlaylistBtn" class="icon-btn" title="Nova playlist">+</button>
+        </div>
+
+        <div id="playlistSelector" class="playlist-selector"></div>
+
+        <div id="activePlaylistPanel" class="playlist-panel">
+          <p class="empty-mini">Cria uma playlist e adiciona músicas.</p>
+        </div>
+      </aside>
+
+      <section class="content">
+        <div class="glass panel">
+          <div class="section-title-row">
+            <div>
+              <p class="eyebrow">Passo 1</p>
+              <h2>Artistas encontrados</h2>
+            </div>
+          </div>
+          <div id="artistsGrid" class="cards-grid"></div>
+        </div>
+
+        <div class="glass panel">
+          <div class="section-title-row">
+            <div>
+              <p class="eyebrow">Passo 2</p>
+              <h2 id="albumsTitle">Álbuns</h2>
+            </div>
+          </div>
+          <div id="albumsGrid" class="albums-grid"></div>
+        </div>
+
+        <div class="glass panel tracks-panel">
+          <div class="section-title-row sticky-title">
+            <div>
+              <p class="eyebrow">Passo 3</p>
+              <h2 id="tracksTitle">Músicas</h2>
+            </div>
+
+            <div class="actions-row">
+              <button id="playAlbumBtn" class="secondary-btn" disabled>Ouvir todas</button>
+              <button id="addSelectedBtn" class="secondary-btn" disabled>Adicionar selecionadas</button>
+            </div>
+          </div>
+
+          <div id="albumInfo" class="album-info hidden"></div>
+          <div id="tracksList" class="tracks-list"></div>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <footer class="footer-player glass">
+    <div class="player-video-shell">
+      <div id="youtube-player"></div>
+      <div id="videoPlaceholder" class="video-placeholder">YouTube</div>
+    </div>
+
+    <div class="now-playing">
+      <p class="eyebrow">A tocar agora</p>
+      <h3 id="nowTitle">Escolhe uma música</h3>
+      <p id="nowArtist">O player fica sempre no rodapé.</p>
+      <p id="nowYoutube" class="youtube-source"></p>
+    </div>
+
+    <div class="player-controls">
+      <button id="prevBtn" class="round-btn">⏮</button>
+      <button id="toggleBtn" class="round-btn big">▶</button>
+      <button id="nextBtn" class="round-btn">⏭</button>
+    </div>
+
+    <div class="queue-box">
+      <p class="eyebrow">Fila</p>
+      <strong id="queueCount">0 músicas</strong>
+      <span id="queuePosition">—</span>
+    </div>
+  </footer>
+
+  <script src="https://www.youtube.com/iframe_api"></script>
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
